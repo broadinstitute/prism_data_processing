@@ -240,8 +240,8 @@ GR_TABLE <- tryCatch(expr = {dplyr::bind_rows(GR_300, GR_500) %>%
                   treatment_control_lfc = (mLMFI.t - mLMFI.d)/(assay_length),
                   treatment_lfc = treatment_control_lfc + control_lfc,
                   Z = treatment_lfc/control_lfc,
-                  var.treatment = (var.t/assay_length^2) + (var.d/(assay_length - base_day)^2) +
-                    (var.c*(1/(assay_length-base_day) - 1/assay_length)^2),
+                  var.treatment = (var.t/assay_length^2) + (var.c/(assay_length - base_day)^2) +
+                    (var.d*(1/(assay_length-base_day) - 1/assay_length)^2),
                   var.control = (var.c + var.d)/(assay_length - base_day)^2,
                   GR = (2^Z) - 1) %>%
     dplyr::distinct(pert_mfc_id, pert_type, pert_name, pert_dose, pert_idose, ccle_name, culture, pool_id,
