@@ -190,7 +190,7 @@ compute_log_gr50 <- function(l, u, ec50, h, md, MD) {
 
 #---- Batch Correction ----
 # corrects for pool effects using ComBat
-apply_combat <- function(Y) {
+apply_combat <- function(Y, seed = NULL) {
 
   # create "condition" column to be used as "batches"
   df <- Y %>%
@@ -200,6 +200,7 @@ apply_combat <- function(Y) {
 
   # calculate means and sd's of each condition
   batch <- df$cond
+  if (!is.null(seed)) set.seed(seed)
   m <- rbind(df$LFC,
              rnorm(length(df$LFC),
                    mean =  mean(df$LFC, na.rm = TRUE),
